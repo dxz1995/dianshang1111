@@ -1,0 +1,180 @@
+/* 全局样式与主题变量 —— 「集市优选」风格设计系统
+ * 浅色底 + 蓝色主色(#2563eb) + 大圆角白卡 + 柔和阴影 + 价格红 + 审核通过绿标
+ */
+
+:root {
+  /* 品牌主色（blue-600 系） */
+  --brand: #2563eb;
+  --brand-2: #1d4ed8;
+  --brand-light: #eff6ff;
+  --brand-dark: #1e40af;
+
+  /* 文本与边框 */
+  --text: #1e293b;
+  --text-secondary: #64748b;
+  --border: #e2e8f0;
+  --bg: #f8fafc;
+
+  /* 语义色 */
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --info: #0ea5e9;
+
+  /* 圆角与阴影（集市优选风格） */
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-sm: 10px;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 30px rgba(15, 23, 42, 0.06);
+  --shadow-hover: 0 12px 32px rgba(15, 23, 42, 0.12);
+}
+
+/* ---- Element Plus 主题覆盖：让所有 el-* 组件自动贴合新风格 ---- */
+:root {
+  --el-color-primary: #2563eb;
+  --el-color-primary-light-3: #6691f1;
+  --el-color-primary-light-5: #92b1f5;
+  --el-color-primary-light-7: #bed4f9;
+  --el-color-primary-light-8: #d6e2fb;
+  --el-color-primary-light-9: #eaf0fe;
+  --el-color-primary-dark-2: #1e40af;
+
+  --el-color-success: #10b981;
+  --el-color-warning: #f59e0b;
+  --el-color-danger: #ef4444;
+  --el-color-error: #ef4444;
+
+  --el-border-radius-base: 10px;
+  --el-border-radius-small: 8px;
+  --el-border-radius-round: 999px;
+
+  --el-text-color-primary: #1e293b;
+  --el-text-color-regular: #334155;
+  --el-text-color-secondary: #64748b;
+  --el-border-color: #e2e8f0;
+  --el-border-color-light: #eef2f7;
+  --el-bg-color: #ffffff;
+  --el-bg-color-overlay: #ffffff;
+  --el-fill-color-blank: #ffffff;
+
+  --el-box-shadow-light: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+/* 价格统一红色（国内电商习惯：涨红 / 价格醒目） */
+.price {
+  color: #ef4444;
+  font-weight: 700;
+}
+
+/* ---------- 通用复用类（集市优选风格） ---------- */
+
+/* 白底圆角柔和阴影卡 */
+.ui-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+/* 区块标题：小标签 + 大标题 */
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 28px 0 16px;
+}
+.section-head .eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand);
+}
+.section-head h2 {
+  margin: 4px 0 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #0f172a;
+}
+.section-head .sub {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+.section-head .more {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand);
+  cursor: pointer;
+}
+
+/* 品牌色小药丸（如「已审核商品」） */
+.brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(37, 99, 235, 0.12);
+  color: var(--brand);
+  border: 1px solid rgba(37, 99, 235, 0.25);
+}
+
+/* 审核通过绿标 */
+.verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: #10b981;
+  color: #fff;
+}
+
+/* 内容容器 */
+.page-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
